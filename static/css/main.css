@@ -269,8 +269,8 @@ i {
 }
 
 .publications-page {
-    font-size: 16px;
-    line-height: 1.45;
+    font-size: 15px;
+    line-height: 21px;
 }
 
 .publications-page-intro {
@@ -304,12 +304,12 @@ i {
 .publication-authors,
 .publication-venue {
     display: block;
-    line-height: 1.3;
+    line-height: inherit;
 }
 
 .publication-title {
     color: #0F4C81;
-    font-weight: 700;
+    font-weight: 400;
 }
 
 .publication-title.no-link {
@@ -317,8 +317,12 @@ i {
 }
 
 .publication-authors {
-    color: rgb(70, 70, 70);
+    color: rgb(100, 100, 100);
     margin-top: 0;
+}
+
+.publication-authors strong {
+    color: rgb(60, 60, 60);
 }
 
 .publication-venue {
@@ -329,7 +333,7 @@ i {
 
 .publication-venue-row {
     display: block;
-    line-height: 1.3;
+    line-height: inherit;
 }
 
 .publication-venue-row .publication-venue {
