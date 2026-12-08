@@ -10,7 +10,7 @@
 
     <link href="https://fonts.googleapis.com/css?family=Lato|Open+Sans|Source+Sans+Pro&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ site.website_full }}static/css/bootstrap.min.css">
-    <link rel="stylesheet" href="{{ site.website_full }}static/css/main.css">
+    <link rel="stylesheet" href="{{ site.website_full }}static/css/main.css?v=20261207-6">
     <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
     <link rel="shortcut icon" href="{{ site.website_full }}static/img/favicon.ico">
 </head>
@@ -21,20 +21,18 @@
                 <div class="fixed-condition">
                     <img src="{{ site.website_full }}static/img/profile.jpg" class="me">
                     <h1 id="my_name">{{ site.name }}</h1>
-                    <ul class="list-unstyled">
-                        <li><em>Pronouns: she/her</em></li><li></li>
-
-                        <li><em>Contact</em></li>
+                    <ul class="list-unstyled profile-links">
                         <li><i class="fa fa-envelope fa-fw"></i>&nbsp; <a href="{{ site.univ_email_full }}">{{ site.univ_email }}</a></li>
                         <li><i class="fa fa-graduation-cap fa-fw"></i>&nbsp; <a href="{{ site.google_scholar }}">Google Scholar</a></li>
                         <li><i class="fa fa-github fa-fw"></i>&nbsp; <a href="{{ site.github }}">GitHub</a></li>
                         <li><i class="fa fa-linkedin-square fa-fw"></i>&nbsp; <a href="{{ site.linkedin }}">LinkedIn</a></li>
                     </ul>
+                    {% include sidebar-news.html %}
                 </div>
             </header>
             <div class="col-sm-9 col-sm-offset-3">
                 {{ content }}
-                <footer>© 2021. Powered by Jekyll.</footer>
+                <footer>© 2026. Powered by Jekyll.</footer>
             </div>
         </div>
     </div>
@@ -45,16 +43,16 @@
       "@type": "Person",
       "name": "Jina Kim",
       "url": "https://jina-kim.github.io/",
-      "jobTitle": "PhD Candidate in Computer Science",
-      "description": "PhD Candidate in Computer Science at the University of Minnesota.",
+      "jobTitle": "Ph.D. Candidate in Computer Science",
+      "description": "Spatial AI researcher developing machine learning methods for heterogeneous geospatial data and multimodal spatial reasoning.",
       "worksFor": {
         "@type": "CollegeOrUniversity",
         "name": "University of Minnesota"
       },
       "sameAs": [
         "https://github.com/Jina-Kim",
-        "https://scholar.google.com/citations?user=G6689mMAAAAJ",
-        "https://www.linkedin.com/in/jina-kim-ba7918140"
+        "https://scholar.google.com/citations?user=kS2XsAsAAAAJ",
+        "https://www.linkedin.com/in/jina-kim-5796a6134"
       ]
     }
     </script>
