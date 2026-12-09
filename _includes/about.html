@@ -15,69 +15,13 @@
         </p>
     </article>
 
-    <div id="selected-publications" class="content">
-        <div class="selected-publications-title-row">
-            <h1>Selected Publications</h1>
-            <a href="{{ site.baseurl }}publications.html">See all publications</a>
-        </div>
+    <div id="publications" class="content publications-page">
+        <h1>Publications</h1>
+        <p class="publications-page-intro">
+            Visit <a href="{{ site.google_scholar }}">Google Scholar</a> for the latest record.
+        </p>
 
-        <article>
-            <header>
-                <a href="https://arxiv.org/abs/2605.12276">NARA: Anchor-Conditioned Relation-Aware Contextualization of Heterogeneous Geoentities</a><br/>
-                <span><em>Jina Kim</em>, Gengchen Mai, Lingyi Zhao, Khurram Shafique, Yao-Yi Chiang. (2026).</span><br/>
-                <span><i>arXiv preprint. Under review.</i></span>
-            </header>
-        </article>
-        <article>
-            <header>
-                Learning Locality Representations from Sparse Georeferenced Online Text for Urban Analytics<br/>
-                <span><em>Jina Kim</em>, Yao-Yi Chiang. (2026).</span><br/>
-                <span><i>ACM SIGSPATIAL '26.</i></span>
-            </header>
-        </article>
-        <article>
-            <header>
-                <a href="https://dl.acm.org/doi/10.1145/3748636.3771315">MoVER: Modeling User Heterogeneity with Enriched Trajectory Representations for Human Mobility Prediction</a><br/>
-                <span>Yijun Lin, Fandel Lin, <em>Jina Kim</em>, Yao-Yi Chiang. (2025).</span><br/>
-                <span><i>ACM SIGSPATIAL '25.</i>&nbsp; <a class="btn_dataset" href="https://github.com/knowledge-computing/giscup2025-mover">[Code]</a></span>
-            </header>
-        </article>
-        <article>
-            <header>
-                <a href="https://dl.acm.org/doi/10.1145/3764917.3771334">StreetLens: Enabling Human-Centered AI Agents for Neighborhood Assessment from Street View Imagery</a><br/>
-                <span><em>Jina Kim</em>, Leeje Jang, Yao-Yi Chiang, Guanyu Wang, Michelle C. Pasco. (2025).</span><br/>
-                <span><i>ACM SIGSPATIAL GeoHCC '25 Workshop.</i>&nbsp; <a class="btn_dataset" href="https://knowledge-computing.github.io/projects/streetlens">[Demo &amp; Code]</a></span>
-            </header>
-        </article>
-        <article>
-            <header>
-                <a href="https://dl.acm.org/doi/abs/10.1145/3764926.3771941">Region Context from Unifying Points, Lines, and Polygons</a><br/>
-                <span><em>Jina Kim</em>, Yao-Yi Chiang. (2025).</span><br/>
-                <span><i>ACM SIGSPATIAL UrbanAI '25 Workshop.</i>&nbsp; <a class="btn_dataset" href="https://github.com/knowledge-computing/regioncontext">[Code]</a></span>
-            </header>
-        </article>
-        <article>
-            <header>
-                <a href="https://dl.acm.org/doi/10.1145/3589132.3628372">Towards Learning of Spatial Triad from Online Text</a><br/>
-                <span><em>Jina Kim</em>, Yao-Yi Chiang. (2023).</span><br/>
-                <span><i>ACM SIGSPATIAL '23 Student Research Competition.</i></span>
-                <span style="color: #F58282"><i class="fa fa-trophy fa-fw"></i> First Place in the Graduate Category</span>
-            </header>
-        </article>
-        <article>
-            <header>
-                <a href="https://dl.acm.org/doi/10.1145/3589132.3625579">The mapKurator System: A Complete Pipeline for Extracting and Linking Text from Historical Maps</a><br/>
-                <span><em>Jina Kim</em>, Zekun Li, Yijun Lin, Min Namgung, Leeje Jang, Yao-Yi Chiang. (2023).</span><br/>
-                <span><i>ACM SIGSPATIAL '23 Demo Paper.</i>&nbsp; <a class="btn_dataset" href="https://github.com/knowledge-computing/mapkurator-system">[Code]</a></span>
-            </header>
-        </article>
-        <article>
-            <header>
-                <a href="https://aclanthology.org/2022.findings-emnlp.200/">SpaBERT: A Pretrained Language Model from Geographic Data for Geo-Entity Representation</a><br/>
-                <span>Zekun Li, <em>Jina Kim</em>, Yao-Yi Chiang, Muhao Chen. (2022).</span><br/>
-                <span><i>EMNLP '22 Findings.</i>&nbsp; <a class="btn_dataset" href="https://github.com/knowledge-computing/spabert">[Code]</a></span>
-            </header>
-        </article>
+        {% include publication-groups.html %}
     </div>
 
     <div class="panel panel-default hidden">

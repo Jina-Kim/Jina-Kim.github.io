@@ -153,25 +153,6 @@ i {
     padding-bottom: 1px;
 }
 
-.selected-publications-title-row {
-    align-items: baseline;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    justify-content: flex-start;
-    margin-bottom: 14px;
-}
-
-.selected-publications-title-row h1 {
-    margin-bottom: 0;
-}
-
-.selected-publications-title-row a {
-    font-size: 14px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
 .sidebar-news {
     border-top: 1px solid rgb(220, 220, 220);
     margin-top: 22px;
@@ -240,7 +221,7 @@ i {
 
 .news-page #about > h1,
 .news-page #about > article,
-.news-page #selected-publications,
+.news-page #publications,
 .news-page .panel h2 {
     display: none;
 }
