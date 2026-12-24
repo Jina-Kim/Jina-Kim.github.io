@@ -17,9 +17,70 @@
 
     <div id="publications" class="content publications-page">
         <h1>Publications</h1>
-        <p class="publications-page-intro">
-            Visit <a href="{{ site.google_scholar }}">Google Scholar</a> for the latest record.
-        </p>
+
+        <div class="publication-explorer" hidden>
+            <p class="topic-hint" id="topic-hint">Select a research area to explore the papers.</p>
+            <div class="topic-map" role="group" aria-labelledby="topic-hint">
+                <svg class="topic-connections" aria-hidden="true"></svg>
+                <button type="button" data-topic="spatial" aria-pressed="false" aria-controls="publication-list">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                        <path d="m3 20 13 7 13-7M3 15l13 7 13-7"/>
+                        <path d="m3 10 13-7 13 7-13 7z" fill="white"/>
+                        <path d="m9 13 6-4 7-2M15 9l6 5"/>
+                        <circle cx="15" cy="9" r="1.8" fill="currentColor"/>
+                    </svg>
+                    <span>Spatial representations</span>
+                </button>
+                <button type="button" data-topic="maps" aria-pressed="false" aria-controls="publication-list">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                        <path d="m3 9 8-4 10 4 8-4v18l-8 4-10-4-8 4zM11 5v18m10-14v18"/>
+                        <path d="m3 19 8-6 10 6 8-6" stroke-dasharray="2 3"/>
+                        <path d="M23 10c0 4-5 9-5 9s-5-5-5-9a5 5 0 0 1 10 0z" fill="white"/>
+                        <circle cx="18" cy="10" r="1.5" fill="currentColor"/>
+                    </svg>
+                    <span>Maps &amp; imagery</span>
+                </button>
+                <button type="button" data-topic="mobility" aria-pressed="false" aria-controls="publication-list">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                        <circle cx="6" cy="25" r="3" fill="white"/>
+                        <path d="M9 25h13a4.5 4.5 0 0 0 0-9H10a4.5 4.5 0 0 1 0-9h10"/>
+                        <path d="m18 3 10 4-10 4 2-4z" fill="currentColor"/>
+                    </svg>
+                    <span>Human mobility</span>
+                </button>
+                <button type="button" data-topic="ml" aria-pressed="false" aria-controls="publication-list">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                        <path d="m5 10 11-5 11 11-11 11-11-5 11-6-11-6 11 17m-11-5L16 5m0 11h11"/>
+                        <g fill="white">
+                            <circle cx="5" cy="10" r="2.5"/><circle cx="5" cy="22" r="2.5"/>
+                            <circle cx="16" cy="5" r="2.5"/><circle cx="16" cy="16" r="2.5"/>
+                            <circle cx="16" cy="27" r="2.5"/><circle cx="27" cy="16" r="2.5"/>
+                        </g>
+                    </svg>
+                    <span>Applied ML</span>
+                </button>
+                <button type="button" data-topic="society" aria-pressed="false" aria-controls="publication-list">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                        <circle cx="16" cy="10" r="4" fill="white"/>
+                        <path d="M8 26a8 8 0 0 1 16 0z" fill="white"/>
+                        <path d="M8 8a3.5 3.5 0 1 0 0 7m16-7a3.5 3.5 0 1 1 0 7M8 18a6 6 0 0 0-6 6h2m20-6a6 6 0 0 1 6 6h-2"/>
+                    </svg>
+                    <span>Technology &amp; society</span>
+                </button>
+            </div>
+            <div class="publication-toolbar">
+                <span class="publication-selection" role="status" aria-atomic="true"></span>
+                <button type="button" class="publication-reset" hidden>Show all</button>
+                <label class="sr-only" for="publication-type">Publication type</label>
+                <select id="publication-type" aria-controls="publication-list">
+                    <option value="all">All types</option>
+                    <option value="conference">Conferences</option>
+                    <option value="workshop">Workshops</option>
+                    <option value="journal">Journals</option>
+                    <option value="chapter">Book chapters</option>
+                </select>
+            </div>
+        </div>
 
         {% include publication-groups.html %}
     </div>
