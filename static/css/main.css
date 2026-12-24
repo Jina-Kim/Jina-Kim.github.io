@@ -276,25 +276,25 @@ i {
     --accent: #6b9fd1;
 }
 
-[data-topic="maps"] {
+[data-topic="temporal"] {
     --ink: #137568;
     --wash: #dff3ee;
     --accent: #56ae9e;
 }
 
-[data-topic="mobility"] {
+[data-topic="knowledge"] {
     --ink: #a36512;
     --wash: #fff1d2;
     --accent: #e9ad50;
 }
 
-[data-topic="society"] {
+[data-topic="behavior"] {
     --ink: #ad495a;
     --wash: #fce5ea;
     --accent: #e8899a;
 }
 
-[data-topic="ml"] {
+[data-topic="multimodal"] {
     --ink: #695496;
     --wash: #efe9fc;
     --accent: #a18ace;
@@ -303,8 +303,10 @@ i {
 /* The five topic buttons form a map, with lines for papers shared across areas. */
 .topic-map {
     position: relative;
-    height: 202px;
-    margin: 7px 0 9px;
+    --side: 18%;
+    --row: 76px;
+    height: 290px;
+    margin: 14px 0 6px;
 }
 
 .topic-connections {
@@ -315,16 +317,17 @@ i {
     pointer-events: none;
 }
 
-.topic-connections line {
+.topic-connections path {
+    fill: none;
     stroke: #cfd9e2;
     stroke-width: 1.2;
 }
 
-.topic-map.is-filtered line {
+.topic-map.is-filtered .topic-connections path {
     stroke: #e8edf1;
 }
 
-.topic-map line.is-connected {
+.topic-map .topic-connections path.is-connected {
     stroke: var(--accent);
     stroke-width: 1.8;
 }
@@ -344,11 +347,17 @@ i {
     cursor: pointer;
 }
 
-.topic-map [data-topic="spatial"]  { left: 15%; top: 31%; }
-.topic-map [data-topic="maps"]     { left: 32.5%; top: 69%; }
-.topic-map [data-topic="mobility"] { left: 50%; top: 31%; }
-.topic-map [data-topic="society"]  { left: 67.5%; top: 69%; }
-.topic-map [data-topic="ml"]       { left: 85%; top: 31%; }
+.topic-map button[data-topic="spatial"] {
+    left: 50%;
+    top: 50%;
+    width: 76px;
+    height: 76px;
+}
+
+.topic-map button[data-topic="temporal"]   { left: var(--side); top: var(--row); }
+.topic-map button[data-topic="knowledge"]  { left: calc(100% - var(--side)); top: var(--row); }
+.topic-map button[data-topic="behavior"]   { left: var(--side); top: calc(100% - var(--row)); }
+.topic-map button[data-topic="multimodal"] { left: calc(100% - var(--side)); top: calc(100% - var(--row)); }
 
 .topic-map button svg {
     width: 30px;
@@ -360,20 +369,32 @@ i {
     stroke-width: 1.55;
 }
 
+.topic-map button[data-topic="spatial"] svg {
+    width: 38px;
+    height: 38px;
+}
+
 .topic-map button span {
     position: absolute;
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-    white-space: nowrap;
+    width: max-content;
     color: #283947;
     font-size: 15px;
-    line-height: 21px;
+    line-height: 19px;
     font-weight: 700;
-    padding: 8px 0;
+    text-align: center;
+    padding: 11px 0;
 }
 
-.topic-map button:is([data-topic="maps"], [data-topic="society"]) span {
+.topic-map button[data-topic="spatial"] span {
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 20px;
+}
+
+.topic-map button:is([data-topic="behavior"], [data-topic="multimodal"]) span {
     top: 100%;
     bottom: auto;
 }
@@ -400,11 +421,15 @@ i {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 14px;
-    align-items: center;
+    align-items: baseline;
     justify-content: flex-start;
     margin-bottom: 1px;
     border-bottom: 1px solid #dce4eb;
-    padding-bottom: 7px;
+    padding: 5px 0 10px;
+}
+
+.publication-selection {
+    flex: 1;
 }
 
 .publication-selection:empty {
@@ -416,6 +441,8 @@ i {
 }
 
 .publication-reset {
+    margin-left: auto;
+    white-space: nowrap;
     color: #0F4C81;
     border: none;
     background: transparent;
@@ -424,15 +451,9 @@ i {
     text-underline-offset: 3px;
 }
 
-#publication-type {
-    margin-left: auto;
-    background: transparent;
-    padding: 5px 0;
-    border: none;
-    color: #0F4C81;
-    cursor: pointer;
-    field-sizing: content;
-    text-align: right;
+.publication-reset[aria-pressed="true"]:not(:hover, :focus-visible) {
+    text-decoration: none;
+    font-weight: 700;
 }
 
 .publication-list {
@@ -449,7 +470,7 @@ i {
     padding: 17px 0;
 }
 
-.publication-list > li + li {
+.publication-list > li:not([hidden]) ~ li:not([hidden]) {
     border-top: 1px solid #edf0f3;
 }
 
@@ -638,13 +659,15 @@ i {
 
 @media (max-width: 540px) {
     .topic-map {
-        height: 268px;
-        margin: 14px 0 10px;
+        --side: 24%;
+        --row: 70px;
+        height: 352px;
+        margin: 18px 0 10px;
     }
 
     .topic-map button {
-        width: 52px;
-        height: 52px;
+        width: 50px;
+        height: 50px;
     }
 
     .topic-map button svg {
@@ -652,42 +675,30 @@ i {
         height: 26px;
     }
 
+    .topic-map button[data-topic="spatial"] {
+        width: 62px;
+        height: 62px;
+    }
+
+    .topic-map button[data-topic="spatial"] svg {
+        width: 32px;
+        height: 32px;
+    }
+
     .topic-map button span {
         font-size: 14px;
         line-height: 17px;
         max-width: 44vw;
-        width: max-content;
-        white-space: normal;
     }
 
-    .topic-map [data-topic="spatial"]  { left: 24%; top: 21%; }
-    .topic-map [data-topic="maps"]     { left: 76%; top: 21%; }
-    .topic-map [data-topic="mobility"] { left: 50%; top: 50%; }
-    .topic-map [data-topic="ml"]       { left: 24%; top: 79%; }
-    .topic-map [data-topic="society"]  { left: 76%; top: 79%; }
-
-    .topic-map button[data-topic="maps"] span {
-        top: auto;
-        bottom: 100%;
-    }
-
-    .topic-map button:is([data-topic="mobility"], [data-topic="ml"]) span {
-        top: 100%;
-        bottom: auto;
-    }
-
-    .topic-map button[data-topic="mobility"] span {
-        background: #fff;
-        padding: 3px 6px;
-        margin-top: 7px;
+    .topic-map button[data-topic="spatial"] span {
+        font-size: 15px;
+        line-height: 18px;
+        max-width: none;
     }
 
     .publication-toolbar {
         gap: 4px 10px;
-    }
-
-    .publication-selection {
-        flex-basis: 100%;
     }
 
     .publication-list > li:not([hidden]) {
@@ -706,9 +717,13 @@ i {
     }
 }
 
-@media (max-width: 350px) {
-    .topic-map {
-        margin-top: 28px;
+@media (max-width: 365px) {
+    .topic-map button span {
+        font-size: 13px;
+    }
+
+    .topic-map button[data-topic="spatial"] span {
+        font-size: 14px;
     }
 }
 
